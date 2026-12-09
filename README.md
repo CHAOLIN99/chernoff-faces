@@ -1,5 +1,7 @@
 # Chernoff Faces
 
+**[▶ Play it in your browser](https://chaolin99.github.io/chernoff-faces/)**
+
 **Can you read a face made of numbers?** A small game and a data explorer built on [Chernoff faces](https://en.wikipedia.org/wiki/Chernoff_face) (Herman Chernoff, 1973): each data point becomes a cartoon face, and each variable sets one feature: the smile, the eyes, the eyebrows.
 
 ![Hero: a Chernoff face whose eyes follow the cursor](docs/hero.webp)
