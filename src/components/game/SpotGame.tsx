@@ -1,15 +1,19 @@
 import { useState } from 'react'
 import { FEATURES } from '../../lib/features'
-import { oddRound, recordSpot, ROUNDS_PER_GAME, type FeatureStats } from '../../lib/game'
+import { oddGame, recordSpot, ROUNDS_PER_GAME, type FeatureStats } from '../../lib/game'
 import { Face } from '../Face'
 import { Scoreboard } from './Scoreboard'
-import { useRounds } from './useRounds'
+import { StartScreen } from './StartScreen'
+import { Timer } from './Timer'
+import { TIMED_OUT, useRounds } from './useRounds'
 import { SpotResults } from './SpotResults'
 
 export function SpotGame() {
-  const game = useRounds(oddRound)
+  const game = useRounds(oddGame)
   const [stats, setStats] = useState<FeatureStats>({})
   const { faces, answer, feature } = game.current
+
+  if (!game.started) return <StartScreen onStart={game.start} />
 
   if (game.done) {
     return (
@@ -34,6 +38,7 @@ export function SpotGame() {
   return (
     <>
       <Scoreboard round={game.round} score={game.score} streak={game.streak} />
+      <Timer key={game.round} running={game.picked === null} onExpire={() => pick(TIMED_OUT)} />
       <div className={`face-grid count-${faces.length}`} data-focus={game.picked !== null ? feature : undefined}>
         {faces.map((face, i) => {
           const state = game.picked === null ? '' : i === answer ? 'is-answer' : i === game.picked ? 'is-wrong' : ''
@@ -53,7 +58,7 @@ export function SpotGame() {
       {game.picked !== null && (
         <div className={`feedback ${correct ? 'good' : 'bad'}`} role="status">
           <p>
-            {correct ? 'Nice eye!' : `Not quite: it was face ${answer + 1}.`} The odd face had a different{' '}
+            {correct ? 'Nice eye!' : `${game.picked === TIMED_OUT ? "Time's up" : 'Not quite'}: it was face ${answer + 1}.`} The odd face had a different{' '}
             <strong>{FEATURES[feature].label.toLowerCase()}</strong>.
           </p>
           <button className="btn btn-primary" onClick={game.next} autoFocus>

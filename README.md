@@ -10,8 +10,8 @@
 
 | Part | What you do | What it teaches |
 |---|---|---|
-| **Spot the odd face** | Find the one face whose data differs. The difference shrinks every round. | Faces make outliers pop. At the end you see which features *you* noticed. They are not equally visible, which is the classic weakness of Chernoff faces. |
-| **Read the face** | One face, four bar charts: which data drew it? | Faces are good for "which one is unusual", poor for "how much". |
+| **Spot the odd face** | Find the one face whose data differs. The difference shrinks every round, and you get 10 seconds per round. | Faces make outliers pop. At the end you see which features *you* noticed. They are not equally visible, which is the classic weakness of Chernoff faces. |
+| **Read the face** | One face, four bar charts: which data drew it? Also 10 seconds per round. | Faces are good for "which one is unusual", poor for "how much". |
 | **Face lab** | Nine sliders, one face. Hover a slider to highlight its feature. | How each variable maps to a feature. |
 | **Your data** | Drop a spending CSV (or use the synthetic sample). One face per day, week or month; remap categories to features, or shuffle them. | The same data tells a different story depending on the mapping. |
 
