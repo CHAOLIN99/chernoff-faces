@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { FEATURES } from '../../lib/features'
 import { oddGame, recordSpot, ROUNDS_PER_GAME, type FeatureStats } from '../../lib/game'
 import { Face } from '../Face'
+import { GameButton } from './GameButton'
 import { Scoreboard } from './Scoreboard'
 import { StartScreen } from './StartScreen'
 import { Timer } from './Timer'
@@ -29,8 +30,7 @@ export function SpotGame() {
   }
 
   const pick = (i: number) => {
-    if (game.picked !== null) return
-    game.answer(i, i === answer)
+    if (!game.answer(i, i === answer)) return
     setStats((s) => recordSpot(s, feature, i === answer))
   }
 
@@ -61,9 +61,9 @@ export function SpotGame() {
             {correct ? 'Nice eye!' : `${game.picked === TIMED_OUT ? "Time's up" : 'Not quite'}: it was face ${answer + 1}.`} The odd face had a different{' '}
             <strong>{FEATURES[feature].label.toLowerCase()}</strong>.
           </p>
-          <button className="btn btn-primary" onClick={game.next} autoFocus>
+          <GameButton onClick={game.next} grabFocus={game.picked === TIMED_OUT ? 'in-game' : 'always'}>
             {game.round + 1 < ROUNDS_PER_GAME ? 'Next round' : 'See results'}
-          </button>
+          </GameButton>
         </div>
       )}
     </>

@@ -1,4 +1,5 @@
 import { ROUNDS_PER_GAME, SECONDS_PER_ROUND } from '../../lib/game'
+import { GameButton } from './GameButton'
 
 /** The clock must not run before the player is looking, so every mode waits here first. */
 export function StartScreen({ onStart }: { onStart: () => void }) {
@@ -8,9 +9,9 @@ export function StartScreen({ onStart }: { onStart: () => void }) {
       <p className="muted">
         {ROUNDS_PER_GAME} rounds, {SECONDS_PER_ROUND} seconds each. If time runs out, the round counts as a miss.
       </p>
-      <button className="btn btn-primary" onClick={onStart}>
+      <GameButton onClick={onStart}>
         Start game
-      </button>
+      </GameButton>
     </div>
   )
 }

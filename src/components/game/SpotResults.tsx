@@ -1,6 +1,7 @@
 import { FEATURES } from '../../lib/features'
 import { ROUNDS_PER_GAME, type FeatureStats } from '../../lib/game'
 import type { FeatureId } from '../../lib/types'
+import { GameButton } from './GameButton'
 
 interface Props {
   score: number
@@ -38,9 +39,9 @@ export function SpotResults({ score, stats, onRestart }: Props) {
         noticeable. In a real chart, the column you map to a loud feature looks more important than one mapped to a
         quiet feature, even if they matter equally.
       </p>
-      <button className="btn btn-primary" onClick={onRestart}>
+      <GameButton onClick={onRestart}>
         Play again
-      </button>
+      </GameButton>
     </div>
   )
 }

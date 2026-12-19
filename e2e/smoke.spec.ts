@@ -84,6 +84,18 @@ for (const mode of ['Spot the odd face', 'Read the face']) {
   })
 }
 
+test('running out of time does not pull the player back from elsewhere on the page', async ({ page }) => {
+  await page.clock.install()
+  await page.goto('/')
+  await page.getByRole('button', { name: 'Start game' }).click()
+  await expect(page.locator('.game')).toBeFocused()
+  const slider = page.locator('#lab input[type=range]').last()
+  await slider.focus()
+  await page.clock.runFor(11_000)
+  await expect(page.getByRole('status')).toContainText("Time's up")
+  await expect(slider).toBeFocused()
+})
+
 test('read the face: options are answerable', async ({ page }) => {
   await page.goto('/')
   await page.getByRole('button', { name: 'Read the face' }).click()

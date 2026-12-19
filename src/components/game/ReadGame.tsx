@@ -1,6 +1,7 @@
 import { FEATURES } from '../../lib/features'
 import { READ_CATEGORIES, READ_FEATURES, readFace, readGame, ROUNDS_PER_GAME } from '../../lib/game'
 import { Face } from '../Face'
+import { GameButton } from './GameButton'
 import { Scoreboard } from './Scoreboard'
 import { StartScreen } from './StartScreen'
 import { Timer } from './Timer'
@@ -23,9 +24,9 @@ export function ReadGame() {
           Reading exact values off a face is hard: faces are great for spotting <em>which</em> days look unusual, and
           poor for reading <em>how much</em>. That is why the explorer below shows the bars next to each face.
         </p>
-        <button className="btn btn-primary" onClick={game.restart}>
+        <GameButton onClick={game.restart}>
           Play again
-        </button>
+        </GameButton>
       </div>
     )
   }
@@ -79,9 +80,9 @@ export function ReadGame() {
               ? 'Spot on!'
               : `${game.picked === TIMED_OUT ? "Time's up: it" : 'It'} was option ${String.fromCharCode(65 + answer)}.`}
           </p>
-          <button className="btn btn-primary" onClick={game.next} autoFocus>
+          <GameButton onClick={game.next} grabFocus={game.picked === TIMED_OUT ? 'in-game' : 'always'}>
             {game.round + 1 < ROUNDS_PER_GAME ? 'Next round' : 'See results'}
-          </button>
+          </GameButton>
         </div>
       )}
     </>
