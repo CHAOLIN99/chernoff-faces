@@ -32,6 +32,19 @@ for (const colorScheme of ['light', 'dark'] as const) {
   })
 }
 
+test('dark: pupils stay dark on the white of the eye', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark' })
+  await page.goto('/')
+  await expect(page.locator('.hero .face-pupil').first()).toHaveCSS('fill', 'rgb(29, 27, 47)')
+})
+
+test('link preview: the image named in og:image is in the build', async ({ page, request }) => {
+  await page.goto('/')
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+  const response = await request.get(`/${image?.split('/').pop()}`)
+  expect(response.headers()['content-type']).toBe('image/png')
+})
+
 test('spot the odd face: a pick gives feedback and the game reaches results', async ({ page }) => {
   await page.goto('/')
   for (let round = 0; round < 10; round++) {
