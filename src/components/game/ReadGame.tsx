@@ -1,12 +1,17 @@
 import { FEATURES } from '../../lib/features'
-import { READ_CATEGORIES, READ_FEATURES, readFace, readRound, ROUNDS_PER_GAME } from '../../lib/game'
+import { READ_CATEGORIES, READ_FEATURES, readFace, readGame, ROUNDS_PER_GAME } from '../../lib/game'
 import { Face } from '../Face'
+import { GameButton } from './GameButton'
 import { Scoreboard } from './Scoreboard'
-import { useRounds } from './useRounds'
+import { StartScreen } from './StartScreen'
+import { Timer } from './Timer'
+import { TIMED_OUT, useRounds } from './useRounds'
 
 export function ReadGame() {
-  const game = useRounds(readRound)
+  const game = useRounds(readGame)
   const { options, answer } = game.current
+
+  if (!game.started) return <StartScreen onStart={game.start} />
 
   if (game.done) {
     return (
@@ -19,9 +24,9 @@ export function ReadGame() {
           Reading exact values off a face is hard: faces are great for spotting <em>which</em> days look unusual, and
           poor for reading <em>how much</em>. That is why the explorer below shows the bars next to each face.
         </p>
-        <button className="btn btn-primary" onClick={game.restart}>
+        <GameButton onClick={game.restart}>
           Play again
-        </button>
+        </GameButton>
       </div>
     )
   }
@@ -29,6 +34,7 @@ export function ReadGame() {
   return (
     <>
       <Scoreboard round={game.round} score={game.score} streak={game.streak} />
+      <Timer key={game.round} running={game.picked === null} onExpire={() => game.answer(TIMED_OUT, false)} />
       <div className="read-layout">
         <figure className="read-target">
           <Face params={readFace(options[answer] ?? [])} title="The face to decode" />
@@ -69,10 +75,14 @@ export function ReadGame() {
       </div>
       {game.picked !== null && (
         <div className={`feedback ${game.picked === answer ? 'good' : 'bad'}`} role="status">
-          <p>{game.picked === answer ? 'Spot on!' : `It was option ${String.fromCharCode(65 + answer)}.`}</p>
-          <button className="btn btn-primary" onClick={game.next} autoFocus>
+          <p>
+            {game.picked === answer
+              ? 'Spot on!'
+              : `${game.picked === TIMED_OUT ? "Time's up: it" : 'It'} was option ${String.fromCharCode(65 + answer)}.`}
+          </p>
+          <GameButton onClick={game.next} grabFocus={game.picked === TIMED_OUT ? 'in-game' : 'always'}>
             {game.round + 1 < ROUNDS_PER_GAME ? 'Next round' : 'See results'}
-          </button>
+          </GameButton>
         </div>
       )}
     </>

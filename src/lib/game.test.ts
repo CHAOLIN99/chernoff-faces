@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { FEATURE_IDS, type FeatureId } from './types'
-import { featureDelta, oddRound, readRound, recordSpot, seeded } from './game'
+import { featureDelta, oddGame, oddRound, readRound, recordSpot, seeded } from './game'
 
 describe('oddRound', () => {
   it('changes exactly the chosen feature by the round delta on the odd face', () => {
@@ -23,15 +23,37 @@ describe('oddRound', () => {
   })
 })
 
+describe('oddGame', () => {
+  it('asks about every feature before repeating one, never twice in a row', () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      const features = oddGame(seeded(seed)).map((r) => r.feature)
+      expect(features).toHaveLength(10)
+      expect(new Set(features.slice(0, 9)).size).toBe(9)
+      expect(features[9]).not.toBe(features[8])
+    }
+  })
+
+  it('keeps the odd face far outside the noise between the other faces', () => {
+    for (let seed = 1; seed <= 50; seed++) {
+      for (const { faces, answer, feature } of oddGame(seeded(seed))) {
+        const gaps = faces.filter((_, i) => i !== answer).map((f) => Math.abs(f[feature] - faces[answer]![feature]))
+        expect(Math.min(...gaps)).toBeGreaterThan(0.25)
+      }
+    }
+  })
+})
+
 describe('readRound', () => {
   it('returns four distinct options with a valid answer', () => {
     for (let seed = 1; seed <= 50; seed++) {
       const { options, answer } = readRound(seed % 10, seeded(seed))
       expect(options).toHaveLength(4)
       expect(new Set(options.map(String)).size).toBe(4)
-      const target = options[answer]!
-      for (const option of options.filter((o) => o !== target)) {
-        expect(Math.max(...option.map((v, i) => Math.abs(v - target[i]!)))).toBeGreaterThan(0.25)
+      expect(options[answer]).toBeDefined()
+      for (const a of options) {
+        for (const b of options.filter((o) => o !== a)) {
+          expect(Math.max(...a.map((v, i) => Math.abs(v - b[i]!)))).toBeGreaterThan(0.25)
+        }
       }
     }
   })

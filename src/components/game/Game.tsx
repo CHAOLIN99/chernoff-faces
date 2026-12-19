@@ -25,7 +25,7 @@ export function Game() {
           </button>
         ))}
       </div>
-      <div className="card game">{mode === 'spot' ? <SpotGame key="spot" /> : <ReadGame key="read" />}</div>
+      <div className="card game" tabIndex={-1}>{mode === 'spot' ? <SpotGame key="spot" /> : <ReadGame key="read" />}</div>
     </section>
   )
 }
